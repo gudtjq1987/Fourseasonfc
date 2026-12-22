@@ -1,0 +1,1549 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#0b67b2" />
+  <title>포시즌 FC (U-12) 공식 홈페이지</title>
+  <style>
+    :root {
+      --blue: #0b67b2;
+      --blue-dark: #084d85;
+      --gold: #b4831a;
+      --gold-soft: #fef3c7;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* 상단 고정 헤더 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* 레이아웃 및 카드 */
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px 52px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .hero {
+      background: linear-gradient(135deg, #0b67b2 0%, #084d85 100%);
+      color: #ffffff;
+      border: none;
+      padding: 22px 18px;
+    }
+    .hero .muted { color: rgba(255, 255, 255, 0.88); }
+
+    /* 버튼 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.primary { background: var(--blue); border-color: var(--blue); color: #ffffff; }
+    .btn.gold { background: var(--gold); border-color: var(--gold); color: #ffffff; }
+    .btn.danger { background: #fef2f2; border-color: #fecaca; color: var(--danger); }
+    .btn.sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+
+    /* 정렬 및 그리드 */
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .row-start { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .grid2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 700px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+    .grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 640px) { .grid4 { grid-template-columns: repeat(4, 1fr); } }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tabs .btn { padding: 11px 4px; font-size: 13px; }
+    .tabs .btn.active { background: var(--blue); border-color: var(--blue); color: #ffffff; }
+
+    .shortcut-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      font-family: inherit;
+    }
+    .shortcut-card:hover { border-color: var(--blue); background: #eff6ff; }
+    .shortcut-card small {
+      display: block;
+      font-weight: 500;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .item { padding: 12px 0; border-top: 1px solid var(--line); }
+    .item:first-child { border-top: none; padding-top: 4px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .badge.gold { background: var(--gold-soft); color: #92400e; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .field {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 14px;
+      margin: 4px 0 12px;
+      font-family: inherit;
+    }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--text); }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #e2e8f0;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      border: 1px solid var(--line);
+    }
+    .thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .thumb {
+      width: 78px;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .guide-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.7; }
+
+    /* 월간 캘린더 */
+    .cal-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+    @media (min-width: 520px) { .cal-summary { grid-template-columns: repeat(6, 1fr); } }
+    .cal-stat {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .cal-stat strong { display: block; font-size: 14px; color: var(--text); margin-top: 2px; }
+    .cal-weekdays, .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .cal-weekdays {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .cal-weekdays .sun { color: #dc2626; }
+    .cal-weekdays .sat { color: #0b67b2; }
+    .cal-cell {
+      min-height: 62px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 4px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      overflow: hidden;
+    }
+    .cal-cell:hover { background: #f8fafc; }
+    .cal-cell.empty { border-color: transparent; background: transparent; pointer-events: none; }
+    .cal-cell.today .cal-day { background: #e0f2fe; color: var(--blue-dark); border-radius: 999px; padding: 1px 6px; }
+    .cal-cell.selected { border-color: var(--blue); background: #eff6ff; box-shadow: 0 0 0 1px var(--blue); }
+    .cal-cell.sun .cal-day { color: #dc2626; }
+    .cal-cell.sat .cal-day { color: #0b67b2; }
+    .cal-day-wrap { display: flex; justify-content: center; }
+    .cal-day { font-size: 12px; font-weight: 700; line-height: 1.3; }
+    .cal-events { display: flex; flex-direction: column; gap: 2px; width: 100%; }
+    .cal-pill {
+      display: block;
+      width: 100%;
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      padding: 1px 3px;
+      border-radius: 4px;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: left;
+    }
+    .cal-dot { width: 7px; height: 7px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+    .cat-training { background: #2563eb; }
+    .cat-summer { background: #0d9488; }
+    .cat-winter { background: #4f46e5; }
+    .cat-match { background: #ea580c; }
+    .cat-league { background: #b4831a; }
+    .cat-rest { background: #64748b; }
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .cal-legend-item { display: inline-flex; align-items: center; gap: 4px; }
+
+    /* 모달: 닫힘 시 완전 차단 */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.58);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal:not(.open) {
+      display: none !important;
+      pointer-events: none !important;
+    }
+    .modal.open {
+      display: flex !important;
+      pointer-events: auto !important;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    /* 토스트 알림 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      pointer-events: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { display: block; }
+    .toast.error { background: var(--danger); }
+  </style>
+</head>
+<body>
+  <!-- 상단 고정 헤더 -->
+  <header class="topbar">
+    <div class="brand" data-action="go-main">
+      <span id="headerLogo"></span>
+      <span>포시즌 FC <span style="color:var(--gold);font-size:12px;">U-12</span></span>
+    </div>
+    <div class="row-start" id="authBar"></div>
+  </header>
+
+  <main class="wrap">
+    <!-- 메인 화면 (mainView) -->
+    <section id="mainView">
+      <div class="card hero">
+        <div class="row" style="align-items:center;">
+          <div class="row-start" style="gap:14px;">
+            <span id="mainLogo"></span>
+            <div>
+              <h1 style="margin:0 0 4px;font-size:21px;">FOUR SEASONS FC</h1>
+              <div class="muted" style="font-size:13px;">U-12 공식 홈페이지<br>훈련 일정 · 경기 결과 · 선수단 · 지도진 안내</div>
+            </div>
+          </div>
+          <div class="row-start">
+            <button type="button" class="btn gold" data-action="enter-tab" data-id="calendar">일정·기록 보기</button>
+            <button type="button" class="btn" data-action="copy-share">링크 복사</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="mainNoticeCard" style="border-left:4px solid var(--gold);">
+        <div class="row">
+          <div style="flex:1;min-width:200px;">
+            <span class="badge gold">공지사항</span>
+            <strong id="mainNoticeTitle" style="margin-left:6px;"></strong>
+            <div class="muted" id="mainNoticeBody" style="margin-top:4px;white-space:pre-line;"></div>
+          </div>
+          <button type="button" class="btn sm" data-action="open-visitor-notice">크게 보기</button>
+        </div>
+      </div>
+
+      <div class="grid4" style="margin-bottom:12px;">
+        <button type="button" class="shortcut-card" data-action="enter-tab" data-id="calendar">📅 캘린더<small>월간 일정·훈련</small></button>
+        <button type="button" class="shortcut-card" data-action="enter-tab" data-id="results">🏆 경기 결과<small>스코어·사진 기록</small></button>
+        <button type="button" class="shortcut-card" data-action="enter-tab" data-id="players">👟 선수단<small>등번호·프로필</small></button>
+        <button type="button" class="shortcut-card" data-action="enter-tab" data-id="team">⚽ 팀 소개<small>감독·코치·연혁</small></button>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="row" style="margin-bottom:8px;">
+            <strong>최근 일정</strong>
+            <button type="button" class="btn sm" data-action="enter-tab" data-id="calendar">전체 보기</button>
+          </div>
+          <div id="mainSchedulesPreview"></div>
+        </div>
+        <div class="card">
+          <div class="row" style="margin-bottom:8px;">
+            <strong>최근 경기 결과</strong>
+            <button type="button" class="btn sm" data-action="enter-tab" data-id="results">전체 보기</button>
+          </div>
+          <div id="mainResultsPreview"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="margin-bottom:8px;">
+          <strong>홈 화면에 추가</strong>
+          <div class="row-start">
+            <button type="button" class="btn sm primary" id="guideAndroidBtn" data-action="install-tab" data-id="android">Android</button>
+            <button type="button" class="btn sm" id="guideIosBtn" data-action="install-tab" data-id="ios">iPhone</button>
+          </div>
+        </div>
+        <ol class="guide-list" id="installGuide"></ol>
+      </div>
+    </section>
+
+    <!-- 4탭 앱 화면 (appView) -->
+    <section id="appView" style="display:none;">
+      <div class="row" style="margin-bottom:10px;">
+        <button type="button" class="btn sm" data-action="go-main">← 메인 화면</button>
+      </div>
+      <nav class="tabs" aria-label="메인 메뉴">
+        <button type="button" class="btn" data-action="switch-tab" data-id="calendar">캘린더</button>
+        <button type="button" class="btn" data-action="switch-tab" data-id="results">경기 결과</button>
+        <button type="button" class="btn" data-action="switch-tab" data-id="players">선수단</button>
+        <button type="button" class="btn" data-action="switch-tab" data-id="team">팀 소개</button>
+      </nav>
+      <div id="tabContent"></div>
+    </section>
+  </main>
+
+  <!-- 코치 전용 로그인 모달 (힌트 및 빠른 입력 버튼 없음) -->
+  <div class="modal" id="coachLoginModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="row" style="margin-bottom:12px;">
+        <h3 style="margin:0;">코치 로그인</h3>
+        <button type="button" class="btn sm" data-action="close-modal" data-id="coachLoginModal">닫기</button>
+      </div>
+      <form id="coachLoginForm">
+        <label>아이디<input class="field" name="id" autocomplete="username" placeholder="아이디를 입력하세요" required /></label>
+        <label>비밀번호<input class="field" type="password" name="pw" autocomplete="current-password" placeholder="비밀번호를 입력하세요" required /></label>
+        <button class="btn primary" style="width:100%;padding:11px;" type="submit">로그인</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 방문자 공지 팝업 -->
+  <div class="modal" id="noticeModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="row" style="margin-bottom:8px;">
+        <h3 id="noticeTitle" style="margin:0;">팀 공지사항</h3>
+        <span class="badge gold">공지</span>
+      </div>
+      <div id="noticeBody" style="white-space:pre-line;line-height:1.6;font-size:14px;padding:8px 0;"></div>
+      <div class="row" style="margin-top:14px;">
+        <button type="button" class="btn" data-action="dismiss-notice-today">오늘 하루 보지 않기</button>
+        <button type="button" class="btn primary" data-action="close-modal" data-id="noticeModal">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 코치 공지 등록 모달 -->
+  <div class="modal" id="coachNoticeModal" aria-hidden="true">
+    <div class="modal-box">
+      <h3 style="margin:0 0 10px;">공지 등록하기</h3>
+      <form id="coachNoticeForm">
+        <label>제목<input class="field" name="title" required /></label>
+        <label>내용<textarea class="field" rows="4" name="body" required></textarea></label>
+        <label class="row-start" style="margin-bottom:14px;font-weight:500;">
+          <input type="checkbox" name="popup" style="width:auto;margin:0;" /> 접속 시 팝업 자동 표시
+        </label>
+        <div class="row">
+          <button class="btn danger" type="button" data-action="delete-notice">공지 삭제</button>
+          <div class="row-start">
+            <button class="btn" type="button" data-action="close-modal" data-id="coachNoticeModal">취소</button>
+            <button class="btn primary" type="submit">공지 저장</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 일정 등록/수정 모달 -->
+  <div class="modal" id="scheduleModal" aria-hidden="true">
+    <div class="modal-box">
+      <h3 id="scheduleModalTitle" style="margin:0 0 10px;">일정 등록</h3>
+      <form id="scheduleForm">
+        <input type="hidden" name="id" />
+        <label>구분
+          <select class="field" name="category">
+            <option value="정기 훈련">정기 훈련</option>
+            <option value="하계 훈련">하계 훈련</option>
+            <option value="동계 훈련">동계 훈련</option>
+            <option value="연습 경기">연습 경기</option>
+            <option value="주말리그">주말리그</option>
+            <option value="휴식일">휴식일</option>
+          </select>
+        </label>
+        <label>제목<input class="field" name="title" required /></label>
+        <div class="row" style="flex-wrap:nowrap;">
+          <label style="flex:1;">시작일<input class="field" type="date" name="startDate" required /></label>
+          <label style="flex:1;">종료일<input class="field" type="date" name="endDate" required /></label>
+        </div>
+        <label>시간/메모<input class="field" name="note" placeholder="예: 09:00 훈련 시작" /></label>
+        <div class="row">
+          <button class="btn" type="button" data-action="close-modal" data-id="scheduleModal">취소</button>
+          <button class="btn primary" type="submit">일정 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 경기 결과 등록/수정 모달 -->
+  <div class="modal" id="resultModal" aria-hidden="true">
+    <div class="modal-box">
+      <h3 id="resultModalTitle" style="margin:0 0 10px;">경기 결과 등록</h3>
+      <form id="resultForm">
+        <input type="hidden" name="id" />
+        <label>날짜<input class="field" type="date" name="date" required /></label>
+        <label>경기명 / 상대팀<input class="field" name="title" placeholder="예: 연습 경기 vs 순천 FC" required /></label>
+        <label>스코어 / 결과<input class="field" name="score" placeholder="예: 3 : 1 승" required /></label>
+        <label>경기 메모<textarea class="field" rows="3" name="memo"></textarea></label>
+        <label>사진 첨부 (최대 3장 자동 압축)<input class="field" type="file" id="resultPhotosInput" accept="image/*" multiple /></label>
+        <div class="thumbs" id="resultPhotosPreview"></div>
+        <div class="row" style="margin-top:12px;">
+          <button class="btn" type="button" data-action="close-modal" data-id="resultModal">취소</button>
+          <button class="btn primary" type="submit">결과 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 선수 등록/수정 모달 -->
+  <div class="modal" id="playerModal" aria-hidden="true">
+    <div class="modal-box">
+      <h3 id="playerModalTitle" style="margin:0 0 10px;">선수 등록</h3>
+      <form id="playerForm">
+        <input type="hidden" name="id" />
+        <div class="row-start" style="margin-bottom:10px;gap:12px;">
+          <span id="playerPhotoPreview"></span>
+          <div class="row-start">
+            <label class="btn sm" style="margin:0;">사진 선택<input type="file" id="playerPhotoInput" accept="image/*" hidden /></label>
+            <button class="btn sm" type="button" data-action="clear-player-photo">사진 제거</button>
+          </div>
+        </div>
+        <label>등번호<input class="field" type="number" name="num" min="1" max="99" required /></label>
+        <label>이름<input class="field" name="name" required /></label>
+        <label>포지션<input class="field" name="pos" placeholder="예: MF / FW / DF / GK" /></label>
+        <div class="row">
+          <button class="btn" type="button" data-action="close-modal" data-id="playerModal">취소</button>
+          <button class="btn primary" type="submit">선수 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 팀 정보 수정 모달 -->
+  <div class="modal" id="teamInfoModal" aria-hidden="true">
+    <div class="modal-box">
+      <h3 style="margin:0 0 10px;">팀 정보 수정</h3>
+      <form id="teamInfoForm">
+        <label>팀명<input class="field" name="name" required /></label>
+        <label>주요 연혁<textarea class="field" rows="4" name="history"></textarea></label>
+        <div class="row">
+          <button class="btn" type="button" data-action="close-modal" data-id="teamInfoModal">취소</button>
+          <button class="btn primary" type="submit">팀 정보 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 감독 / 코치 등록/수정 모달 -->
+  <div class="modal" id="staffModal" aria-hidden="true">
+    <div class="modal-box">
+      <h3 id="staffModalTitle" style="margin:0 0 10px;">지도진 등록</h3>
+      <form id="staffForm">
+        <input type="hidden" name="id" />
+        <div class="row-start" style="margin-bottom:10px;gap:12px;">
+          <span id="staffPhotoPreview"></span>
+          <div class="row-start">
+            <label class="btn sm" style="margin:0;">사진 선택<input type="file" id="staffPhotoInput" accept="image/*" hidden /></label>
+            <button class="btn sm" type="button" data-action="clear-staff-photo">사진 제거</button>
+          </div>
+        </div>
+        <label>구분
+          <select class="field" name="role" required>
+            <option value="감독">감독</option>
+            <option value="코치">코치</option>
+          </select>
+        </label>
+        <label>이름<input class="field" name="name" placeholder="예: 홍길동 감독" required /></label>
+        <label>소개 / 담당<textarea class="field" rows="3" name="bio" placeholder="예: 총괄 지도 / 기본기 및 전술 지도"></textarea></label>
+        <div class="row">
+          <button class="btn" type="button" data-action="close-modal" data-id="staffModal">취소</button>
+          <button class="btn primary" type="submit">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 라이트박스 확대 모달 -->
+  <div class="modal" id="lightboxModal" aria-hidden="true">
+    <div class="modal-box" style="max-width:640px;text-align:center;background:#0f172a;color:#ffffff;">
+      <img id="lightboxImg" src="" alt="확대 사진" style="max-width:100%;max-height:70vh;border-radius:10px;" />
+      <div style="margin-top:12px;">
+        <button type="button" class="btn" data-action="close-modal" data-id="lightboxModal">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 삭제 확인 커스텀 모달 -->
+  <div class="modal" id="confirmModal" aria-hidden="true">
+    <div class="modal-box" style="max-width:360px;">
+      <h3 style="margin:0 0 8px;">삭제 확인</h3>
+      <p id="confirmMsg" style="font-size:14px;line-height:1.5;margin:0 0 14px;"></p>
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" class="btn" data-action="confirm-no">취소</button>
+        <button type="button" class="btn danger" data-action="confirm-yes">삭제</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'fourseasons_fc_prod_v1';
+      var VALID_TABS = ['calendar', 'results', 'players', 'team'];
+      var CATEGORIES = ['정기 훈련', '하계 훈련', '동계 훈련', '연습 경기', '주말리그', '휴식일'];
+      var CATEGORY_CLASS = {
+        '정기 훈련': 'cat-training',
+        '하계 훈련': 'cat-summer',
+        '동계 훈련': 'cat-winter',
+        '연습 경기': 'cat-match',
+        '주말리그': 'cat-league',
+        '휴식일': 'cat-rest'
+      };
+
+      var DEFAULT_STATE = {
+        customLogo: '',
+        coachSession: false,
+        coachAuth: { id: 'coach', pw: '1234', name: '코치님' },
+        view: 'main',
+        activeTab: 'calendar',
+        teamInfo: {
+          name: '포시즌 FC (U-12)',
+          history: '2023년 창단 · 지역 유소년 리그 및 전국 대회 참가'
+        },
+        staff: [
+          { id: 'st1', role: '감독', name: '감독님', bio: '포시즌 FC 총괄 지도', photo: '' },
+          { id: 'st2', role: '코치', name: '코치님', bio: '기본기 및 전술 지도', photo: '' }
+        ],
+        notice: {
+          id: 'n1',
+          title: '훈련 및 경기 안내',
+          body: '모든 훈련 및 경기는 시작 20분 전까지 도착해 주세요.\n일정 변경 시 공지사항과 캘린더에 바로 업데이트됩니다.',
+          popup: true,
+          updatedAt: Date.now()
+        },
+        players: [
+          { id: 'p6', num: 6, name: '임태양', pos: 'MF', photo: '' },
+          { id: 'p7', num: 7, name: '김도윤', pos: 'FW', photo: '' }
+        ],
+        schedules: [
+          { id: 's1', category: '정기 훈련', title: '주말 기본기 및 패스 훈련', startDate: '2026-12-26', endDate: '2026-12-26', note: '09:00 훈련 시작' }
+        ],
+        results: [
+          { id: 'r1', date: '2026-12-19', title: '연습 경기 vs 유소년 FC', score: '3 : 1 승', memo: '전반 압박과 전환 플레이 우수', photos: [] }
+        ]
+      };
+
+      function pad2(n) { return String(n).padStart(2, '0'); }
+
+      /* 엄격한 YYYY-MM-DD 정규화 */
+      function normalizeDate(val) {
+        var raw = String(val || '').trim().replace(/[./]/g, '-');
+        var m = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+        if (!m) return '';
+        return m[1] + '-' + pad2(Number(m[2])) + '-' + pad2(Number(m[3]));
+      }
+
+      function normalizeSchedule(s) {
+        var st = normalizeDate(s.startDate || s.date);
+        var en = normalizeDate(s.endDate);
+        if (!en || (st && en < st)) en = st;
+        return {
+          id: String(s.id || ('s_' + Date.now() + '_' + Math.floor(Math.random() * 1000))),
+          category: CATEGORIES.indexOf(s.category) >= 0 ? s.category : '정기 훈련',
+          title: String(s.title || '').trim(),
+          startDate: st,
+          endDate: en,
+          note: String(s.note || '').trim()
+        };
+      }
+
+      function clone(v) { return JSON.parse(JSON.stringify(v)); }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return clone(DEFAULT_STATE);
+          var parsed = JSON.parse(raw);
+          var base = clone(DEFAULT_STATE);
+          var tab = VALID_TABS.indexOf(parsed.activeTab) >= 0 ? parsed.activeTab : 'calendar';
+          var loadedSchedules = Array.isArray(parsed.schedules) ? parsed.schedules.map(normalizeSchedule) : base.schedules;
+          return {
+            customLogo: typeof parsed.customLogo === 'string' ? parsed.customLogo : '',
+            coachSession: Boolean(parsed.coachSession),
+            coachAuth: (parsed.coachAuth && parsed.coachAuth.id) ? parsed.coachAuth : base.coachAuth,
+            view: parsed.view === 'app' ? 'app' : 'main',
+            activeTab: tab,
+            teamInfo: {
+              name: (parsed.teamInfo && parsed.teamInfo.name) ? parsed.teamInfo.name : base.teamInfo.name,
+              history: (parsed.teamInfo && typeof parsed.teamInfo.history === 'string') ? parsed.teamInfo.history : base.teamInfo.history
+            },
+            staff: Array.isArray(parsed.staff) ? parsed.staff : base.staff,
+            notice: (parsed.notice && typeof parsed.notice === 'object') ? parsed.notice : base.notice,
+            players: Array.isArray(parsed.players) ? parsed.players : base.players,
+            schedules: loadedSchedules,
+            results: Array.isArray(parsed.results) ? parsed.results : base.results
+          };
+        } catch (err) {
+          return clone(DEFAULT_STATE);
+        }
+      }
+
+      var state = loadState();
+      var tempResultPhotos = [];
+      var tempPlayerPhoto = '';
+      var tempStaffPhoto = '';
+      var confirmCallback = null;
+      var installOs = 'android';
+
+      var now = new Date();
+      var todayStr = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+      var calCursor = new Date(now.getFullYear(), now.getMonth(), 1);
+      var selectedDate = '';
+
+      function getCatClass(cat) { return CATEGORY_CLASS[cat] || 'cat-training'; }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          return true;
+        } catch (err) {
+          toast('저장 실패: 브라우저 저장 공간을 확인해 주세요.', true);
+          return false;
+        }
+      }
+
+      function isCoach() { return Boolean(state.coachSession); }
+
+      function toast(msg, isError) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.toggle('error', Boolean(isError));
+        el.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(function () { el.classList.remove('show'); }, 2800);
+      }
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function isEventOnDate(s, cellIso) {
+        if (!s.startDate) return false;
+        var st = s.startDate;
+        var en = (s.endDate && s.endDate >= st) ? s.endDate : st;
+        return st <= cellIso && en >= cellIso;
+      }
+
+      function isEventInMonth(s, year, month) {
+        if (!s.startDate) return false;
+        var ym = year + '-' + pad2(month);
+        var lastDay = new Date(year, month, 0).getDate();
+        var mStart = ym + '-01';
+        var mEnd = ym + '-' + pad2(lastDay);
+        var st = s.startDate;
+        var en = (s.endDate && s.endDate >= st) ? s.endDate : st;
+        return st <= mEnd && en >= mStart;
+      }
+
+      /* 공식 원형 SVG 로고 (FOUR SEASONS FOOTBALL CLUB · SINCE 2023 + 블루 #0b67b2 / 골드 #b4831a) */
+      function getLogoMarkup(uid, size) {
+        if (state.customLogo) {
+          return '<img src="' + state.customLogo + '" alt="포시즌 FC 로고" style="width:' + size + 'px;height:' + size + 'px;border-radius:50%;object-fit:cover;display:block;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.15);" />';
+        }
+        var topId = 'fsTop_' + uid;
+        var botId = 'fsBot_' + uid;
+        return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FOUR SEASONS FOOTBALL CLUB">'
+          + '<defs>'
+          + '<path id="' + topId + '" d="M 24,100 A 76,76 0 1,1 176,100" />'
+          + '<path id="' + botId + '" d="M 16,104 A 84,84 0 0,0 184,104" />'
+          + '</defs>'
+          + '<circle cx="100" cy="100" r="98" fill="#0b67b2" />'
+          + '<circle cx="100" cy="100" r="64" fill="#ffffff" />'
+          + '<polygon points="24,104 26.2,110.2 32.8,110.2 27.5,114 29.5,120.2 24,116.4 18.5,120.2 20.5,114 15.2,110.2 21.8,110.2" fill="#ffffff" />'
+          + '<polygon points="176,104 178.2,110.2 184.8,110.2 179.5,114 181.5,120.2 176,116.4 170.5,120.2 172.5,114 167.2,110.2 173.8,110.2" fill="#ffffff" />'
+          + '<text fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="14.8" font-weight="900" letter-spacing="1">'
+          + '<textPath href="#' + topId + '" startOffset="50%" text-anchor="middle">FOUR SEASONS FOOTBALL CLUB</textPath>'
+          + '</text>'
+          + '<text fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="900" letter-spacing="1.4">'
+          + '<textPath href="#' + botId + '" startOffset="50%" text-anchor="middle">SINCE 2023</textPath>'
+          + '</text>'
+          + '<g fill="#b4831a">'
+          + '<polygon points="97,46 97,62 63,98 76,111 97,90 97,104 82,119 94,132 76,150 44,118 44,99" />'
+          + '<polygon points="103,46 156,99 156,118 124,150 103,129 103,115 123,134 139,118 122,101 103,119 103,104 131,77 119,65 103,81" />'
+          + '</g></svg>';
+      }
+
+      function openModal(id) {
+        var el = document.getElementById(id);
+        if (el) { el.classList.add('open'); el.setAttribute('aria-hidden', 'false'); }
+      }
+      function closeModal(id) {
+        var el = document.getElementById(id);
+        if (el) { el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); }
+      }
+      function askConfirm(msg, onYes) {
+        document.getElementById('confirmMsg').textContent = msg;
+        confirmCallback = onYes;
+        openModal('confirmModal');
+      }
+
+      function copyText(text, msg) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) { toast(msg); return; }
+        } catch (err) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(function () { toast(msg); })
+            .catch(function () { toast('복사가 제한된 환경입니다.', true); });
+        } else {
+          toast('복사가 제한된 환경입니다.', true);
+        }
+      }
+
+      function compressImage(file, maxSize, callback) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var canvas = document.createElement('canvas');
+              canvas.width = maxSize;
+              canvas.height = maxSize;
+              var ctx = canvas.getContext('2d');
+              var side = Math.min(img.width, img.height);
+              ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, maxSize, maxSize);
+              callback(canvas.toDataURL('image/jpeg', 0.8));
+            } catch (err) {
+              toast('이미지 압축에 실패했습니다.', true);
+            }
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function maybeShowVisitorNotice() {
+        if (isCoach()) return;
+        if (!state.notice || !state.notice.popup || (!state.notice.title && !state.notice.body)) return;
+        var key = 'fs_notice_hide_' + state.notice.id + '_' + todayStr;
+        try { if (localStorage.getItem(key) === '1') return; } catch (err) {}
+        document.getElementById('noticeTitle').textContent = state.notice.title || '팀 공지사항';
+        document.getElementById('noticeBody').textContent = state.notice.body || '';
+        openModal('noticeModal');
+      }
+
+      function renderInstallGuide() {
+        document.getElementById('guideAndroidBtn').classList.toggle('primary', installOs === 'android');
+        document.getElementById('guideIosBtn').classList.toggle('primary', installOs === 'ios');
+        document.getElementById('installGuide').innerHTML = installOs === 'android'
+          ? '<li>크롬(Chrome) 또는 삼성 인터넷 메뉴(⋮) → <strong>홈 화면에 추가</strong>를 누릅니다.</li><li>홈 화면 아이콘으로 바로 접속할 수 있습니다.</li>'
+          : '<li>Safari 하단 <strong>공유 버튼(□↑)</strong> → <strong>홈 화면에 추가</strong>를 누릅니다.</li><li>우측 상단 <strong>추가</strong>를 선택합니다.</li>';
+      }
+
+      function renderAuthBar() {
+        var bar = document.getElementById('authBar');
+        if (!isCoach()) {
+          bar.innerHTML = '<button type="button" class="btn sm" data-action="open-visitor-notice">공지 보기</button>'
+            + '<button type="button" class="btn primary sm" data-action="open-coach-login">코치 로그인</button>';
+          return;
+        }
+        bar.innerHTML = '<span class="badge gold">코치 모드</span>'
+          + '<button type="button" class="btn gold sm" data-action="open-coach-notice">공지 등록하기</button>'
+          + '<button type="button" class="btn sm" data-action="coach-logout">로그아웃</button>';
+      }
+
+      function renderMainView() {
+        var hasNotice = Boolean(state.notice && (state.notice.title || state.notice.body));
+        document.getElementById('mainNoticeCard').style.display = hasNotice ? 'block' : 'none';
+        if (hasNotice) {
+          document.getElementById('mainNoticeTitle').textContent = state.notice.title || '팀 공지사항';
+          document.getElementById('mainNoticeBody').textContent = state.notice.body || '';
+        }
+
+        var sHtml = '';
+        var sList = state.schedules.slice().sort(function (a, b) { return (a.startDate || '').localeCompare(b.startDate || ''); }).slice(0, 3);
+        if (!sList.length) sHtml = '<div class="muted">등록된 일정이 없습니다.</div>';
+        else {
+          for (var i = 0; i < sList.length; i++) {
+            var s = sList[i];
+            sHtml += '<div class="item"><span class="badge"><span class="cal-dot ' + getCatClass(s.category) + '"></span>' + esc(s.category) + '</span> '
+              + '<strong>' + esc(s.title) + '</strong><div class="muted" style="margin-top:3px;">' + esc(s.startDate) + '</div></div>';
+          }
+        }
+        document.getElementById('mainSchedulesPreview').innerHTML = sHtml;
+
+        var rHtml = '';
+        var rList = state.results.slice(0, 3);
+        if (!rList.length) rHtml = '<div class="muted">등록된 경기 결과가 없습니다.</div>';
+        else {
+          for (var j = 0; j < rList.length; j++) {
+            var r = rList[j];
+            rHtml += '<div class="item"><span class="badge gold">' + esc(r.score) + '</span> '
+              + '<strong>' + esc(r.title) + '</strong><div class="muted" style="margin-top:3px;">' + esc(r.date) + '</div></div>';
+          }
+        }
+        document.getElementById('mainResultsPreview').innerHTML = rHtml;
+        renderInstallGuide();
+      }
+
+      /* TAB 1: 월간 캘린더 */
+      function renderCalendar(el, coach) {
+        var calYear = calCursor.getFullYear();
+        var calMonth = calCursor.getMonth() + 1;
+        var ym = calYear + '-' + pad2(calMonth);
+        var firstDow = new Date(calYear, calMonth - 1, 1).getDay();
+        var lastDate = new Date(calYear, calMonth, 0).getDate();
+
+        var counts = { '정기 훈련': 0, '하계 훈련': 0, '동계 훈련': 0, '연습 경기': 0, '주말리그': 0, '휴식일': 0 };
+        var monthSchedules = [];
+        for (var m = 0; m < state.schedules.length; m++) {
+          var ms = state.schedules[m];
+          if (isEventInMonth(ms, calYear, calMonth)) {
+            monthSchedules.push(ms);
+            if (Object.prototype.hasOwnProperty.call(counts, ms.category)) counts[ms.category]++;
+            else counts['정기 훈련']++;
+          }
+        }
+
+        var summaryHtml = '<div class="cal-summary">';
+        for (var c = 0; c < CATEGORIES.length; c++) {
+          var cname = CATEGORIES[c];
+          summaryHtml += '<div class="cal-stat">'
+            + '<span class="cal-dot ' + getCatClass(cname) + '" style="margin-right:3px;vertical-align:middle;"></span>' + esc(cname)
+            + '<strong>' + counts[cname] + '건</strong></div>';
+        }
+        summaryHtml += '</div>';
+
+        var cells = '';
+        for (var e = 0; e < firstDow; e++) cells += '<div class="cal-cell empty"></div>';
+        for (var d = 1; d <= lastDate; d++) {
+          var cellIso = ym + '-' + pad2(d);
+          var dow = (firstDow + d - 1) % 7;
+          var cls = 'cal-cell'
+            + (dow === 0 ? ' sun' : (dow === 6 ? ' sat' : ''))
+            + (cellIso === todayStr ? ' today' : '')
+            + (cellIso === selectedDate ? ' selected' : '');
+
+          var dayEvents = [];
+          for (var ev = 0; ev < monthSchedules.length; ev++) {
+            if (isEventOnDate(monthSchedules[ev], cellIso)) dayEvents.push(monthSchedules[ev]);
+          }
+
+          var pillsHtml = '';
+          if (dayEvents.length) {
+            pillsHtml = '<div class="cal-events">';
+            var limit = Math.min(dayEvents.length, 3);
+            for (var k = 0; k < limit; k++) {
+              var evItem = dayEvents[k];
+              pillsHtml += '<span class="cal-pill ' + getCatClass(evItem.category) + '" title="' + esc(evItem.category + ': ' + evItem.title) + '">' + esc(evItem.title) + '</span>';
+            }
+            if (dayEvents.length > 3) {
+              pillsHtml += '<span style="font-size:9px;color:var(--muted);text-align:center;">+' + (dayEvents.length - 3) + '</span>';
+            }
+            pillsHtml += '</div>';
+          }
+
+          cells += '<button type="button" class="' + cls + '" data-action="cal-select-date" data-id="' + cellIso + '">'
+            + '<div class="cal-day-wrap"><span class="cal-day">' + d + '</span></div>'
+            + pillsHtml
+            + '</button>';
+        }
+
+        var legendHtml = '<div class="cal-legend">';
+        for (var l = 0; l < CATEGORIES.length; l++) {
+          legendHtml += '<span class="cal-legend-item"><span class="cal-dot ' + getCatClass(CATEGORIES[l]) + '"></span>' + esc(CATEGORIES[l]) + '</span>';
+        }
+        legendHtml += '</div>';
+
+        var filtered = selectedDate
+          ? state.schedules.filter(function (x) { return isEventOnDate(x, selectedDate); })
+          : monthSchedules.slice().sort(function (a, b) { return (a.startDate || '').localeCompare(b.startDate || ''); });
+
+        var listTitle = selectedDate
+          ? (selectedDate + ' 일정 (' + filtered.length + '건)')
+          : (calYear + '년 ' + calMonth + '월 전체 일정 (' + filtered.length + '건)');
+
+        var items = '';
+        if (!filtered.length) {
+          items = '<div class="muted" style="padding:12px 0;text-align:center;">등록된 일정이 없습니다.</div>';
+        } else {
+          for (var i = 0; i < filtered.length; i++) {
+            var s = filtered[i];
+            var range = (s.endDate && s.endDate !== s.startDate) ? (s.startDate + ' ~ ' + s.endDate) : s.startDate;
+            items += '<div class="item row"><div>'
+              + '<span class="badge"><span class="cal-dot ' + getCatClass(s.category) + '"></span>' + esc(s.category) + '</span>'
+              + '<strong style="margin-left:6px;">' + esc(s.title) + '</strong>'
+              + '<div class="muted" style="margin-top:4px;">' + esc(range) + (s.note ? ' · ' + esc(s.note) : '') + '</div></div>'
+              + (coach
+                ? '<div class="row-start"><button type="button" class="btn sm" data-action="edit-schedule" data-id="' + esc(s.id) + '">수정</button>'
+                  + '<button type="button" class="btn sm danger" data-action="del-schedule" data-id="' + esc(s.id) + '">삭제</button></div>'
+                : '')
+              + '</div>';
+          }
+        }
+
+        el.innerHTML = '<div class="card">'
+          + '<div class="row" style="margin-bottom:8px;">'
+          + '<div class="row-start" style="gap:6px;">'
+          + '<button type="button" class="btn sm" data-action="cal-prev">◀</button>'
+          + '<h3 style="margin:0;min-width:108px;text-align:center;">' + calYear + '년 ' + calMonth + '월</h3>'
+          + '<button type="button" class="btn sm" data-action="cal-next">▶</button>'
+          + '<button type="button" class="btn sm" data-action="cal-today">오늘</button>'
+          + '</div>'
+          + (coach ? '<button type="button" class="btn primary sm" data-action="open-schedule-modal">+ 일정 추가</button>' : '')
+          + '</div>'
+          + summaryHtml
+          + '<div class="cal-weekdays"><div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div></div>'
+          + '<div class="cal-grid">' + cells + '</div>'
+          + legendHtml
+          + '</div>'
+          + '<div class="card">'
+          + '<div class="row" style="margin-bottom:8px;">'
+          + '<h3 style="margin:0;font-size:15px;">' + esc(listTitle) + '</h3>'
+          + (selectedDate ? '<button type="button" class="btn sm" data-action="cal-show-all">전체 보기</button>' : '')
+          + '</div>'
+          + items
+          + '</div>';
+      }
+
+      /* TAB 2: 경기 결과 */
+      function renderResults(el, coach) {
+        var items = '';
+        if (!state.results.length) {
+          items = '<div class="muted" style="padding:12px 0;text-align:center;">등록된 경기 결과가 없습니다.</div>';
+        } else {
+          for (var i = 0; i < state.results.length; i++) {
+            var r = state.results[i];
+            var photosHtml = '';
+            if (r.photos && r.photos.length) {
+              photosHtml = '<div class="thumbs">';
+              for (var k = 0; k < r.photos.length; k++) {
+                photosHtml += '<img class="thumb" src="' + r.photos[k] + '" alt="경기 사진" data-action="open-lightbox" />';
+              }
+              photosHtml += '</div>';
+            }
+            items += '<div class="item"><div class="row"><div>'
+              + '<span class="badge gold">' + esc(r.score) + '</span>'
+              + '<strong style="margin-left:6px;">' + esc(r.title) + '</strong>'
+              + '<div class="muted" style="margin-top:4px;">' + esc(r.date) + (r.memo ? ' · ' + esc(r.memo) : '') + '</div></div>'
+              + (coach
+                ? '<div class="row-start"><button type="button" class="btn sm" data-action="edit-result" data-id="' + esc(r.id) + '">수정</button>'
+                  + '<button type="button" class="btn sm danger" data-action="del-result" data-id="' + esc(r.id) + '">삭제</button></div>'
+                : '')
+              + '</div>' + photosHtml + '</div>';
+          }
+        }
+        el.innerHTML = '<div class="card"><div class="row" style="margin-bottom:10px;"><h3 style="margin:0;">경기 결과</h3>'
+          + (coach ? '<button type="button" class="btn primary sm" data-action="open-result-modal">+ 결과 추가</button>' : '')
+          + '</div>' + items + '</div>';
+      }
+
+      /* TAB 3: 선수단 */
+      function renderPlayers(el, coach) {
+        var playerRows = '';
+        for (var i = 0; i < state.players.length; i++) {
+          var p = state.players[i];
+          var avatar = p.photo
+            ? '<img class="avatar" src="' + p.photo + '" alt="' + esc(p.name) + '" />'
+            : '<span class="avatar">#' + esc(p.num) + '</span>';
+          playerRows += '<div class="item row"><div class="row-start" style="gap:10px;">' + avatar
+            + '<div><strong>#' + esc(p.num) + ' ' + esc(p.name) + '</strong><div class="muted">' + esc(p.pos || '포지션 미지정') + '</div></div></div>'
+            + (coach
+              ? '<div class="row-start"><button type="button" class="btn sm" data-action="edit-player" data-id="' + esc(p.id) + '">수정</button>'
+                + '<button type="button" class="btn sm danger" data-action="del-player" data-id="' + esc(p.id) + '">삭제</button></div>'
+              : '')
+            + '</div>';
+        }
+        el.innerHTML = '<div class="card"><div class="row" style="margin-bottom:10px;"><h3 style="margin:0;">선수단 (' + state.players.length + '명)</h3>'
+          + (coach ? '<button type="button" class="btn primary sm" data-action="open-player-modal">+ 선수 등록</button>' : '')
+          + '</div>' + (playerRows || '<div class="muted" style="padding:12px 0;text-align:center;">등록된 선수가 없습니다.</div>') + '</div>';
+      }
+
+      /* TAB 4: 팀 소개 (감독/코치진 분리) */
+      function renderStaffCards(list, roleLabel, coach) {
+        if (!list.length) return '<div class="muted" style="padding:10px 0;">등록된 ' + roleLabel + ' 정보가 없습니다.</div>';
+        var html = '';
+        for (var i = 0; i < list.length; i++) {
+          var st = list[i];
+          var avatar = st.photo
+            ? '<img class="avatar" src="' + st.photo + '" alt="' + esc(st.name) + '" style="width:52px;height:52px;" />'
+            : '<span class="avatar" style="width:52px;height:52px;font-size:12px;">' + esc(st.role) + '</span>';
+          var badgeCls = st.role === '감독' ? 'gold' : '';
+          html += '<div class="item row">'
+            + '<div class="row-start" style="gap:12px;">' + avatar
+            + '<div><span class="badge ' + badgeCls + '">' + esc(st.role) + '</span>'
+            + '<strong style="margin-left:6px;">' + esc(st.name) + '</strong>'
+            + '<div class="muted" style="white-space:pre-line;margin-top:4px;">' + esc(st.bio || '') + '</div></div></div>'
+            + (coach
+              ? '<div class="row-start">'
+                + '<button type="button" class="btn sm" data-action="edit-staff" data-id="' + esc(st.id) + '">수정</button>'
+                + '<button type="button" class="btn sm danger" data-action="del-staff" data-id="' + esc(st.id) + '">삭제</button></div>'
+              : '')
+            + '</div>';
+        }
+        return html;
+      }
+
+      function renderTeam(el, coach) {
+        var staffList = Array.isArray(state.staff) ? state.staff : [];
+        var headCoaches = staffList.filter(function (x) { return x.role === '감독'; });
+        var coaches = staffList.filter(function (x) { return x.role !== '감독'; });
+
+        el.innerHTML = '<div class="card hero">'
+          + '<div class="row" style="align-items:center;">'
+          + '<div class="row-start" style="gap:14px;">' + getLogoMarkup('team', 72)
+          + '<div><h2 style="margin:0;font-size:20px;">' + esc(state.teamInfo.name) + '</h2></div></div>'
+          + (coach
+            ? '<div class="row-start">'
+              + '<label class="btn sm" style="margin:0;color:var(--text);">로고 변경<input type="file" accept="image/*" hidden data-action="upload-logo" /></label>'
+              + '<button type="button" class="btn sm" data-action="reset-logo">기본 로고 복원</button>'
+              + '<button type="button" class="btn sm gold" data-action="open-team-info">팀 정보 수정</button></div>'
+            : '')
+          + '</div></div>'
+          + '<div class="card"><div class="row" style="margin-bottom:8px;">'
+          + '<h3 style="margin:0;font-size:16px;">감독</h3>'
+          + (coach ? '<button type="button" class="btn sm primary" data-action="open-staff-modal" data-id="감독">+ 감독 등록</button>' : '')
+          + '</div>' + renderStaffCards(headCoaches, '감독', coach) + '</div>'
+          + '<div class="card"><div class="row" style="margin-bottom:8px;">'
+          + '<h3 style="margin:0;font-size:16px;">코치진</h3>'
+          + (coach ? '<button type="button" class="btn sm primary" data-action="open-staff-modal" data-id="코치">+ 코치 등록</button>' : '')
+          + '</div>' + renderStaffCards(coaches, '코치', coach) + '</div>'
+          + '<div class="card"><div class="row" style="margin-bottom:8px;">'
+          + '<h3 style="margin:0;font-size:16px;">주요 연혁</h3>'
+          + (coach ? '<button type="button" class="btn sm" data-action="open-team-info">수정</button>' : '')
+          + '</div><div class="muted" style="white-space:pre-line;line-height:1.6;">' + esc(state.teamInfo.history) + '</div></div>';
+      }
+
+      function renderAll() {
+        document.getElementById('headerLogo').innerHTML = getLogoMarkup('hdr', 36);
+        document.getElementById('mainLogo').innerHTML = getLogoMarkup('main', 74);
+        renderAuthBar();
+
+        var isMain = state.view !== 'app';
+        document.getElementById('mainView').style.display = isMain ? 'block' : 'none';
+        document.getElementById('appView').style.display = isMain ? 'none' : 'block';
+        if (isMain) {
+          renderMainView();
+          return;
+        }
+
+        var tabBtns = document.querySelectorAll('.tabs [data-id]');
+        for (var i = 0; i < tabBtns.length; i++) {
+          tabBtns[i].classList.toggle('active', tabBtns[i].dataset.id === state.activeTab);
+        }
+        var content = document.getElementById('tabContent');
+        var coach = isCoach();
+        if (state.activeTab === 'calendar') renderCalendar(content, coach);
+        else if (state.activeTab === 'results') renderResults(content, coach);
+        else if (state.activeTab === 'players') renderPlayers(content, coach);
+        else renderTeam(content, coach);
+      }
+
+      function renderResultPhotosPreview() {
+        var html = '';
+        for (var i = 0; i < tempResultPhotos.length; i++) {
+          html += '<div style="position:relative;">'
+            + '<img class="thumb" src="' + tempResultPhotos[i] + '" alt="미리보기" />'
+            + '<button type="button" class="btn sm danger" data-action="rm-result-photo" data-id="' + i + '" style="position:absolute;top:-6px;right:-6px;padding:1px 6px;border-radius:999px;">×</button></div>';
+        }
+        document.getElementById('resultPhotosPreview').innerHTML = html;
+      }
+      function renderPlayerPhotoPreview() {
+        document.getElementById('playerPhotoPreview').innerHTML = tempPlayerPhoto
+          ? '<img class="avatar" src="' + tempPlayerPhoto + '" alt="선수 사진" style="width:58px;height:58px;" />'
+          : '<span class="avatar" style="width:58px;height:58px;">사진</span>';
+      }
+      function renderStaffPhotoPreview() {
+        document.getElementById('staffPhotoPreview').innerHTML = tempStaffPhoto
+          ? '<img class="avatar" src="' + tempStaffPhoto + '" alt="지도진 사진" style="width:58px;height:58px;" />'
+          : '<span class="avatar" style="width:58px;height:58px;">사진</span>';
+      }
+
+      /* 이벤트 위임 (인라인 onclick 미사용) */
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('[data-action]') : null;
+        if (!btn) return;
+        var action = btn.dataset.action;
+        var id = btn.dataset.id;
+
+        if (action === 'go-main') {
+          state.view = 'main'; saveState(); renderAll();
+        } else if (action === 'enter-tab' || action === 'switch-tab') {
+          state.view = 'app';
+          state.activeTab = VALID_TABS.indexOf(id) >= 0 ? id : 'calendar';
+          saveState(); renderAll();
+        } else if (action === 'install-tab') {
+          installOs = id === 'ios' ? 'ios' : 'android';
+          renderInstallGuide();
+        } else if (action === 'copy-share') {
+          copyText('[' + state.teamInfo.name + ']\n' + window.location.href, '링크가 복사되었습니다.');
+        } else if (action === 'open-coach-login') {
+          document.getElementById('coachLoginForm').reset();
+          openModal('coachLoginModal');
+        } else if (action === 'close-modal') {
+          closeModal(id);
+        } else if (action === 'coach-logout' || action === 'logout') {
+          var saved = saveState();
+          state.coachSession = false;
+          saveState();
+          renderAll();
+          toast(saved ? '변경사항이 저장되고 로그아웃되었습니다.' : '로그아웃되었습니다.', !saved);
+        } else if (action === 'open-visitor-notice') {
+          document.getElementById('noticeTitle').textContent = (state.notice && state.notice.title) ? state.notice.title : '팀 공지사항';
+          document.getElementById('noticeBody').textContent = (state.notice && state.notice.body) ? state.notice.body : '등록된 공지가 없습니다.';
+          openModal('noticeModal');
+        } else if (action === 'dismiss-notice-today') {
+          if (state.notice) {
+            try { localStorage.setItem('fs_notice_hide_' + state.notice.id + '_' + todayStr, '1'); } catch (err) {}
+          }
+          closeModal('noticeModal');
+        } else if (action === 'open-coach-notice') {
+          if (!isCoach()) return;
+          var nf = document.getElementById('coachNoticeForm');
+          nf.title.value = state.notice ? (state.notice.title || '') : '';
+          nf.body.value = state.notice ? (state.notice.body || '') : '';
+          nf.popup.checked = Boolean(state.notice && state.notice.popup);
+          openModal('coachNoticeModal');
+        } else if (action === 'delete-notice') {
+          if (!isCoach()) return;
+          askConfirm('등록된 공지를 삭제할까요?', function () {
+            state.notice = { id: 'n_' + Date.now(), title: '', body: '', popup: false, updatedAt: Date.now() };
+            var ok = saveState();
+            closeModal('coachNoticeModal');
+            renderAll();
+            toast(ok ? '공지가 삭제되었습니다.' : '저장에 실패했습니다.', !ok);
+          });
+        } else if (action === 'cal-prev') {
+          calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() - 1, 1);
+          selectedDate = ''; renderAll();
+        } else if (action === 'cal-next') {
+          calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + 1, 1);
+          selectedDate = ''; renderAll();
+        } else if (action === 'cal-today') {
+          calCursor = new Date(now.getFullYear(), now.getMonth(), 1);
+          selectedDate = todayStr; renderAll();
+        } else if (action === 'cal-select-date') {
+          selectedDate = (selectedDate === id) ? '' : id; renderAll();
+        } else if (action === 'cal-show-all') {
+          selectedDate = ''; renderAll();
+        } else if (action === 'open-schedule-modal') {
+          if (!isCoach()) return;
+          var sf = document.getElementById('scheduleForm'); sf.reset(); sf.id.value = '';
+          var defaultDate = selectedDate || todayStr;
+          sf.startDate.value = defaultDate; sf.endDate.value = defaultDate;
+          document.getElementById('scheduleModalTitle').textContent = '일정 등록';
+          openModal('scheduleModal');
+        } else if (action === 'edit-schedule') {
+          if (!isCoach()) return;
+          var s = state.schedules.find(function (x) { return x.id === id; }); if (!s) return;
+          var esf = document.getElementById('scheduleForm');
+          esf.id.value = s.id; esf.category.value = s.category; esf.title.value = s.title;
+          esf.startDate.value = s.startDate; esf.endDate.value = s.endDate || s.startDate; esf.note.value = s.note || '';
+          document.getElementById('scheduleModalTitle').textContent = '일정 수정';
+          openModal('scheduleModal');
+        } else if (action === 'del-schedule') {
+          if (!isCoach()) return;
+          askConfirm('이 일정을 삭제할까요?', function () {
+            state.schedules = state.schedules.filter(function (x) { return x.id !== id; });
+            var ok = saveState(); renderAll();
+            toast(ok ? '일정이 삭제되었습니다.' : '저장에 실패했습니다.', !ok);
+          });
+        } else if (action === 'open-result-modal') {
+          if (!isCoach()) return;
+          var rf = document.getElementById('resultForm'); rf.reset(); rf.id.value = '';
+          rf.date.value = todayStr;
+          tempResultPhotos = []; renderResultPhotosPreview();
+          document.getElementById('resultModalTitle').textContent = '경기 결과 등록';
+          openModal('resultModal');
+        } else if (action === 'edit-result') {
+          if (!isCoach()) return;
+          var r = state.results.find(function (x) { return x.id === id; }); if (!r) return;
+          var erf = document.getElementById('resultForm');
+          erf.id.value = r.id; erf.date.value = r.date; erf.title.value = r.title;
+          erf.score.value = r.score; erf.memo.value = r.memo || '';
+          tempResultPhotos = (r.photos || []).slice(); renderResultPhotosPreview();
+          document.getElementById('resultModalTitle').textContent = '경기 결과 수정';
+          openModal('resultModal');
+        } else if (action === 'del-result') {
+          if (!isCoach()) return;
+          askConfirm('이 경기 결과를 삭제할까요?', function () {
+            state.results = state.results.filter(function (x) { return x.id !== id; });
+            var ok = saveState(); renderAll();
+            toast(ok ? '경기 결과가 삭제되었습니다.' : '저장에 실패했습니다.', !ok);
+          });
+        } else if (action === 'rm-result-photo') {
+          tempResultPhotos.splice(Number(id), 1); renderResultPhotosPreview();
+        } else if (action === 'open-lightbox') {
+          document.getElementById('lightboxImg').src = btn.src; openModal('lightboxModal');
+        } else if (action === 'open-player-modal') {
+          if (!isCoach()) return;
+          var pf = document.getElementById('playerForm'); pf.reset(); pf.id.value = '';
+          tempPlayerPhoto = ''; renderPlayerPhotoPreview();
+          document.getElementById('playerModalTitle').textContent = '선수 등록';
+          openModal('playerModal');
+        } else if (action === 'edit-player') {
+          if (!isCoach()) return;
+          var p = state.players.find(function (x) { return x.id === id; }); if (!p) return;
+          var epf = document.getElementById('playerForm');
+          epf.id.value = p.id; epf.num.value = p.num; epf.name.value = p.name; epf.pos.value = p.pos || '';
+          tempPlayerPhoto = p.photo || ''; renderPlayerPhotoPreview();
+          document.getElementById('playerModalTitle').textContent = '선수 정보 수정';
+          openModal('playerModal');
+        } else if (action === 'clear-player-photo') {
+          tempPlayerPhoto = ''; renderPlayerPhotoPreview();
+        } else if (action === 'del-player') {
+          if (!isCoach()) return;
+          askConfirm('이 선수를 명단에서 삭제할까요?', function () {
+            state.players = state.players.filter(function (x) { return x.id !== id; });
+            var ok = saveState(); renderAll();
+            toast(ok ? '선수가 삭제되었습니다.' : '저장에 실패했습니다.', !ok);
+          });
+        } else if (action === 'open-team-info') {
+          if (!isCoach()) return;
+          var tf = document.getElementById('teamInfoForm');
+          tf.name.value = state.teamInfo.name; tf.history.value = state.teamInfo.history;
+          openModal('teamInfoModal');
+        } else if (action === 'reset-logo') {
+          if (!isCoach()) return;
+          state.customLogo = '';
+          var ok = saveState(); renderAll();
+          toast(ok ? '기본 로고로 복원되었습니다.' : '저장에 실패했습니다.', !ok);
+        } else if (action === 'open-staff-modal') {
+          if (!isCoach()) return;
+          var stf = document.getElementById('staffForm'); stf.reset(); stf.id.value = '';
+          stf.role.value = id === '감독' ? '감독' : '코치';
+          tempStaffPhoto = ''; renderStaffPhotoPreview();
+          document.getElementById('staffModalTitle').textContent = (id === '감독' ? '감독' : '코치') + ' 등록';
+          openModal('staffModal');
+        } else if (action === 'edit-staff') {
+          if (!isCoach()) return;
+          var st = state.staff.find(function (x) { return x.id === id; }); if (!st) return;
+          var estf = document.getElementById('staffForm');
+          estf.id.value = st.id; estf.role.value = st.role === '감독' ? '감독' : '코치';
+          estf.name.value = st.name; estf.bio.value = st.bio || '';
+          tempStaffPhoto = st.photo || ''; renderStaffPhotoPreview();
+          document.getElementById('staffModalTitle').textContent = st.role + ' 정보 수정';
+          openModal('staffModal');
+        } else if (action === 'clear-staff-photo') {
+          tempStaffPhoto = ''; renderStaffPhotoPreview();
+        } else if (action === 'del-staff') {
+          if (!isCoach()) return;
+          askConfirm('이 지도진 정보를 삭제할까요?', function () {
+            state.staff = state.staff.filter(function (x) { return x.id !== id; });
+            var ok = saveState(); renderAll();
+            toast(ok ? '지도진 정보가 삭제되었습니다.' : '저장에 실패했습니다.', !ok);
+          });
+        } else if (action === 'confirm-yes') {
+          closeModal('confirmModal');
+          if (typeof confirmCallback === 'function') confirmCallback();
+          confirmCallback = null;
+        } else if (action === 'confirm-no') {
+          closeModal('confirmModal');
+          confirmCallback = null;
+        }
+      });
+
+      document.addEventListener('change', function (e) {
+        if (e.target.id === 'resultPhotosInput') {
+          var files = Array.prototype.slice.call(e.target.files || [], 0, 3 - tempResultPhotos.length);
+          files.forEach(function (file) {
+            compressImage(file, 480, function (url) {
+              if (tempResultPhotos.length < 3) { tempResultPhotos.push(url); renderResultPhotosPreview(); }
+            });
+          });
+          e.target.value = '';
+        } else if (e.target.id === 'playerPhotoInput') {
+          var pfile = e.target.files && e.target.files[0];
+          if (pfile) compressImage(pfile, 200, function (url) { tempPlayerPhoto = url; renderPlayerPhotoPreview(); });
+          e.target.value = '';
+        } else if (e.target.id === 'staffPhotoInput') {
+          var stfile = e.target.files && e.target.files[0];
+          if (stfile) compressImage(stfile, 200, function (url) { tempStaffPhoto = url; renderStaffPhotoPreview(); });
+          e.target.value = '';
+        } else if (e.target.dataset && e.target.dataset.action === 'upload-logo') {
+          if (!isCoach()) return;
+          var lfile = e.target.files && e.target.files[0];
+          if (lfile) compressImage(lfile, 256, function (url) {
+            state.customLogo = url;
+            var ok = saveState(); renderAll();
+            toast(ok ? '로고가 변경되었습니다.' : '저장에 실패했습니다.', !ok);
+          });
+          e.target.value = '';
+        }
+      });
+
+      document.getElementById('coachLoginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var fd = new FormData(e.target);
+        if (String(fd.get('id') || '').trim() !== state.coachAuth.id || String(fd.get('pw') || '') !== state.coachAuth.pw) {
+          return toast('아이디 또는 비밀번호를 확인해 주세요.', true);
+        }
+        state.coachSession = true;
+        var ok = saveState();
+        closeModal('coachLoginModal');
+        renderAll();
+        toast(ok ? '코치 모드로 로그인되었습니다.' : '로그인 상태를 저장하지 못했습니다.', !ok);
+      });
+
+      document.getElementById('coachNoticeForm').addEventListener('submit', function (e) {
+        e.preventDefault(); if (!isCoach()) return;
+        var fd = new FormData(e.target);
+        state.notice = {
+          id: 'n_' + Date.now(),
+          title: String(fd.get('title') || '').trim(),
+          body: String(fd.get('body') || '').trim(),
+          popup: Boolean(fd.get('popup')),
+          updatedAt: Date.now()
+        };
+        var ok = saveState();
+        closeModal('coachNoticeModal');
+        renderAll();
+        toast(ok ? '공지가 저장되었습니다.' : '공지 저장에 실패했습니다.', !ok);
+      });
+
+      document.getElementById('scheduleForm').addEventListener('submit', function (e) {
+        e.preventDefault(); if (!isCoach()) return;
+        var fd = new FormData(e.target);
+        var id = String(fd.get('id') || '');
+        var startDate = normalizeDate(fd.get('startDate'));
+        var endDate = normalizeDate(fd.get('endDate'));
+        if (!startDate) return toast('시작일을 올바르게 선택해 주세요.', true);
+        if (!endDate || endDate < startDate) endDate = startDate;
+
+        var item = {
+          id: id || 's_' + Date.now(),
+          category: CATEGORIES.indexOf(String(fd.get('category') || '')) >= 0 ? String(fd.get('category')) : '정기 훈련',
+          title: String(fd.get('title') || '').trim(),
+          startDate: startDate,
+          endDate: endDate,
+          note: String(fd.get('note') || '').trim()
+        };
+        if (id) state.schedules = state.schedules.map(function (s) { return s.id === id ? item : s; });
+        else state.schedules.unshift(item);
+
+        var parts = startDate.split('-');
+        calCursor = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
+        selectedDate = '';
+        state.view = 'app';
+        state.activeTab = 'calendar';
+
+        var ok = saveState();
+        closeModal('scheduleModal');
+        renderAll();
+        toast(ok ? '일정이 저장되고 캘린더에 표시되었습니다.' : '일정 저장에 실패했습니다.', !ok);
+      });
+
+      document.getElementById('resultForm').addEventListener('submit', function (e) {
+        e.preventDefault(); if (!isCoach()) return;
+        var fd = new FormData(e.target);
+        var id = String(fd.get('id') || '');
+        var item = {
+          id: id || 'r_' + Date.now(),
+          date: normalizeDate(fd.get('date')) || todayStr,
+          title: String(fd.get('title') || '').trim(),
+          score: String(fd.get('score') || '').trim(),
+          memo: String(fd.get('memo') || '').trim(),
+          photos: tempResultPhotos.slice()
+        };
+        if (id) state.results = state.results.map(function (r) { return r.id === id ? item : r; });
+        else state.results.unshift(item);
+        var ok = saveState();
+        closeModal('resultModal');
+        renderAll();
+        toast(ok ? '경기 결과가 저장되었습니다.' : '경기 결과 저장에 실패했습니다.', !ok);
+      });
+
+      document.getElementById('playerForm').addEventListener('submit', function (e) {
+        e.preventDefault(); if (!isCoach()) return;
+        var fd = new FormData(e.target);
+        var id = String(fd.get('id') || '');
+        var item = {
+          id: id || 'p_' + Date.now(),
+          num: Number(fd.get('num') || 0),
+          name: String(fd.get('name') || '').trim(),
+          pos: String(fd.get('pos') || '').trim(),
+          photo: tempPlayerPhoto || ''
+        };
+        if (id) state.players = state.players.map(function (p) { return p.id === id ? item : p; });
+        else state.players.push(item);
+        state.players.sort(function (a, b) { return a.num - b.num; });
+        var ok = saveState();
+        closeModal('playerModal');
+        renderAll();
+        toast(ok ? '선수 정보가 저장되었습니다.' : '선수 정보 저장에 실패했습니다.', !ok);
+      });
+
+      document.getElementById('teamInfoForm').addEventListener('submit', function (e) {
+        e.preventDefault(); if (!isCoach()) return;
+        var fd = new FormData(e.target);
+        state.teamInfo = {
+          name: String(fd.get('name') || '').trim(),
+          history: String(fd.get('history') || '').trim()
+        };
+        var ok = saveState();
+        closeModal('teamInfoModal');
+        renderAll();
+        toast(ok ? '팀 정보가 저장되었습니다.' : '팀 정보 저장에 실패했습니다.', !ok);
+      });
+
+      document.getElementById('staffForm').addEventListener('submit', function (e) {
+        e.preventDefault(); if (!isCoach()) return;
+        var fd = new FormData(e.target);
+        var id = String(fd.get('id') || '');
+        var item = {
+          id: id || 'st_' + Date.now(),
+          role: String(fd.get('role') || '코치') === '감독' ? '감독' : '코치',
+          name: String(fd.get('name') || '').trim(),
+          bio: String(fd.get('bio') || '').trim(),
+          photo: tempStaffPhoto || ''
+        };
+        if (id) state.staff = state.staff.map(function (st) { return st.id === id ? item : st; });
+        else state.staff.push(item);
+        var ok = saveState();
+        closeModal('staffModal');
+        renderAll();
+        toast(ok ? (item.role + ' 정보가 저장되었습니다.') : '지도진 정보 저장에 실패했습니다.', !ok);
+      });
+
+      renderAll();
+      maybeShowVisitorNotice();
+    })();
+  </script>
+</body>
+</html>
